@@ -2,70 +2,100 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-itunes-app" content="app-id=6836598757">
   <title>DealAegis Privacy Policy — Zero Cloud &amp; Zero Data Collection</title>
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07090e;
+      --surface: #121722;
+      --gold: #e0bd52;
+      --teal: #2ee6c5;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #233046;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", sans-serif;
-      background: #07090e;
-      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Hiragino Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.72;
     }
-    main { max-width: 780px; margin: 0 auto; padding: 44px 20px; }
-    h1 { color: #ffffff; margin-bottom: 6px; }
-    h2 { color: #d4af37; margin-top: 28px; font-size: 1.15rem; }
-    .meta { color: #94a3b8; font-size: 0.9rem; margin-bottom: 24px; }
-    a { color: #00f5d4; }
+    :where(a:any-link):focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+    header, main, footer { max-width: 800px; margin: 0 auto; padding-inline: 20px; }
+    header { padding-top: 24px; }
+    main { padding-block: 24px 48px; }
+    footer { padding-bottom: 40px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 20px; }
+    h1 { color: #ffffff; margin: 0 0 8px; font-size: 2rem; }
+    h2 { color: var(--gold); margin-top: 28px; font-size: 1.15rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+    a { color: var(--teal); }
     .box {
-      background: #121722;
-      border: 1px solid #d4af37;
-      border-radius: 12px;
-      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 20px;
       margin: 20px 0;
     }
   </style>
 </head>
 <body>
+  <header>
+    <nav aria-label="Breadcrumb">
+      <a href="index.html">← Back to DealAegis Home</a>
+    </nav>
+  </header>
   <main>
     <h1>DealAegis Privacy Policy</h1>
-    <div class="meta">
-      Effective Date: November 2026 &bull; Developer: VajraHowly &bull; Bundle ID: <code>com.vajrahowly.dealaegis</code> &bull; Contact: <a href="mailto:howly7777777@gmail.com">howly7777777@gmail.com</a>
-    </div>
+    <p class="meta">
+      Effective Date: December 2026 &bull; Developer: VajraHowly &bull; Bundle ID: <code>com.vajrahowly.dealaegis</code> &bull; Contact: <a href="mailto:howly7777777@gmail.com">howly7777777@gmail.com</a>
+    </p>
 
     <div class="box">
-      <strong>Privacy Guarantee:</strong> DealAegis collects <strong>zero personal data, zero usage analytics, zero tracking identifiers, and never uploads confidential documents to any cloud server</strong>.
+      <strong>Privacy Guarantee:</strong> DealAegis collects <strong>zero personal data, zero usage analytics, zero tracking identifiers, and never uploads confidential documents to any developer or third-party cloud server</strong>.
     </div>
 
-    <h2>1. 100% On-Device Processing (Air-Gapped Architecture)</h2>
+    <h2>1. 100% On-Device Processing (Air-Gapped Default)</h2>
     <p>
-      All PDF text extraction (PDFKit), optical character recognition (Apple Vision OCR), semantic clause inspection, cross-page financial consistency audits, and v1/v2 redline comparisons execute strictly locally on your iPhone, iPhone Duo, iPad, or Mac. You can enable Airplane Mode and turn off Wi-Fi without affecting any core audit functionality.
+      All PDF text extraction (PDFKit), optical character recognition (Apple Vision OCR), semantic clause inspection, cross-page financial consistency audits, reversible multi-country PII redaction, `.vhpack` integrity sealing, and v1/v2 redline comparisons execute strictly locally on your iPhone, iPad, or Mac. You can enable Airplane Mode and turn off Wi-Fi without affecting core audit functionality.
     </p>
 
-    <h2>2. Local Hardware-Encrypted Storage</h2>
+    <h2>2. Optional Private LAN Bridge (VajraHowly Hub)</h2>
     <p>
-      Custom contracts and deal rooms you choose to save are encrypted locally using AES-256-GCM with keys stored inside Apple’s Keychain, protected by Face ID, Touch ID, or your device passcode. DealAegis operates no remote servers, cloud storage buckets, or user account databases.
+      DealAegis 2.0 includes an optional, disabled-by-default integration allowing you to pair with your own Mac running VajraHowly Hub over your private local network (<code>_vajrahub._tcp</code>). When explicitly enabled by the user, traffic stays strictly inside your local LAN with <code>X-Hub-Zero-Retention: true</code> in-RAM processing and never touches external cloud relays.
     </p>
 
-    <h2>3. Camera &amp; Photo Library Access (User-Initiated Only)</h2>
+    <h2>3. Local Hardware-Encrypted Storage</h2>
     <p>
-      DealAegis requests Camera or Photo Library permission solely when you explicitly choose to scan paper pages or import an image of a contract clause. Images are processed in local device memory for OCR and are never transmitted outside your device.
+      Custom contracts and deal rooms you save are encrypted locally using AES-256-GCM with keys stored inside Apple’s Keychain, protected by Face ID, Touch ID, or your device passcode. DealAegis operates no remote servers, cloud storage buckets, or user account databases.
     </p>
 
-    <h2>4. In-App Subscriptions &amp; Apple Standard EULA</h2>
+    <h2>4. Camera &amp; Photo Library Access (User-Initiated Only)</h2>
     <p>
-      Optional auto-renewable subscriptions (<em>DealAegis Pro Monthly</em> and <em>DealAegis Pro Annual</em>) are processed strictly by Apple’s official StoreKit 2 framework. DealAegis verifies active entitlements locally via Apple-signed StoreKit transactions and does not collect payment details. Use of DealAegis is governed by the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>.
+      DealAegis requests Camera or Photo Library permission solely when you explicitly scan paper pages, import an image of a contract clause, or scan a local Hub pairing QR code. Media is processed in local device memory and never transmitted outside your hardware.
     </p>
 
-    <h2>5. User Control &amp; Data Deletion</h2>
+    <h2>5. In-App Subscriptions &amp; Apple Standard EULA</h2>
+    <p>
+      Optional auto-renewable subscriptions (<em>DealAegis Pro Monthly</em> and <em>DealAegis Pro Annual</em>) are processed strictly by Apple’s official StoreKit 2 framework. Live regional pricing and terms are provided directly by the App Store. Use of DealAegis is governed by the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a>.
+    </p>
+
+    <h2>6. User Control &amp; Data Deletion</h2>
     <p>
       Because all data remains exclusively on your hardware, you may permanently delete any custom deal project inside DealAegis or erase all local app files by uninstalling the app at any time.
     </p>
 
-    <h2>6. Contact &amp; Privacy Inquiries</h2>
+    <h2>7. Contact &amp; Privacy Inquiries</h2>
     <p>
-      For support, privacy verification, or compliance questions, email <a href="mailto:howly7777777@gmail.com">howly7777777@gmail.com</a> or visit the <a href="index.html">DealAegis Support Home</a>.
+      For support, privacy verification, or compliance inquiries, email <a href="mailto:howly7777777@gmail.com">howly7777777@gmail.com</a> or visit the <a href="index.html">DealAegis Official Home</a>.
     </p>
   </main>
+  <footer>
+    &copy; 2026 VajraHowly &bull; <a href="https://apps.apple.com/app/id6836598757" target="_blank" rel="noopener noreferrer">Download DealAegis on the App Store</a>
+  </footer>
 </body>
 </html>

@@ -2,142 +2,816 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DealAegis — Support &amp; Offline M&amp;A Audit Vault</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-itunes-app" content="app-id=6836598757">
+  <meta name="description" content="DealAegis 2.0 — 100% Air-Gapped M&A, Term Sheet & Contract Forensic Audit Vault for iPhone, iPad, and Mac.">
+  <title>DealAegis — Offline M&amp;A &amp; Contract Audit Vault</title>
   <style>
     :root {
+      color-scheme: dark;
       --bg: #07090e;
-      --card: #121722;
-      --gold: #d4af37;
-      --teal: #00f5d4;
+      --surface: #111622;
+      --surface-elevated: #171e2e;
+      --gold: #e0bd52;
+      --gold-soft: rgba(224, 189, 82, 0.16);
+      --teal: #2ee6c5;
+      --teal-soft: rgba(46, 230, 197, 0.12);
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #1e293b;
+      --muted: #b0bfd1;
+      --border: #233046;
+      --focus: #2ee6c5;
+      accent-color: var(--gold);
+      scrollbar-color: #475569 #0f1420;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Hiragino Sans", sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif;
+      background: radial-gradient(circle at top center, rgba(224, 189, 82, 0.08), transparent 48%), var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 48px 20px; }
-    .badge {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(0, 245, 212, 0.12);
-      border: 1px solid rgba(0, 245, 212, 0.45);
-      color: var(--teal);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
     }
-    h1 { font-size: 2.3rem; margin: 16px 0 8px; line-height: 1.2; }
-    h2 { color: var(--gold); margin-top: 32px; font-size: 1.25rem; }
-    .sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; }
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #07090e;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    :where(a:any-link, button, select, summary):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 9, 14, 0.88);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 20px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #e0bd52, #9b7720);
+      color: #07090e;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 6px 4px;
+      min-block-size: 28px;
+      display: inline-flex;
+      align-items: center;
+    }
+    nav a:hover { color: var(--gold); }
+    .lang-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .brand-select,
+    .brand-select::picker(select) {
+      appearance: base-select;
+    }
+    .brand-select {
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      min-block-size: 36px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .brand-select::picker(select) {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      color: var(--text);
+    }
+    .brand-select option {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background-color: var(--surface-elevated);
+      color: var(--text);
+    }
+    .brand-select option:hover {
+      background-color: rgba(224, 189, 82, 0.22);
+    }
+    main {
+      padding: 46px 0 60px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(46, 230, 197, 0.42);
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      margin: 18px 0 12px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 68ch;
+      margin: 0 0 26px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      min-block-size: 44px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #e7c55e, #c89b2b);
+      color: #07090e;
+    }
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    h2 {
+      color: var(--gold);
+      margin: 42px 0 16px;
+      font-size: 1.4rem;
+      letter-spacing: -0.01em;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
-      margin: 24px 0;
     }
     .card {
-      background: var(--card);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card h3 {
+      color: var(--text);
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+    }
+    .pill-row li {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(224, 189, 82, 0.35);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+    details {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
-    }
-    .card h3 { color: var(--gold); margin: 0 0 8px; font-size: 1.05rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-    .support-box {
-      background: var(--card);
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      border-radius: 14px;
-      padding: 20px;
-      margin: 26px 0;
-    }
-    .faq {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
       padding: 16px 20px;
-      margin-bottom: 12px;
     }
-    .faq h3 { margin: 0 0 6px; font-size: 1rem; color: #fff; }
-    .faq p { margin: 0; color: var(--muted); font-size: 0.93rem; }
-    nav {
+    details[open] {
+      border-color: rgba(224, 189, 82, 0.55);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+      min-block-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .support-box {
+      background: linear-gradient(135deg, rgba(224, 189, 82, 0.08), rgba(46, 230, 197, 0.06));
+      border: 1px solid rgba(224, 189, 82, 0.45);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 36px;
+    }
+    .support-box h2 { margin-top: 0; }
+    a.inline-link { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-nav {
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
-      margin-top: 32px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+      margin-bottom: 14px;
     }
-    a { color: var(--gold); text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
-    .teal { color: var(--teal); }
-    footer { margin-top: 24px; color: var(--muted); font-size: 0.85rem; }
+    .footer-nav a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      min-block-size: 28px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .footer-nav a:hover { text-decoration: underline; }
+    @media (pointer: coarse) {
+      nav a, .footer-nav a, .brand-select { min-block-size: 44px; }
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <span class="badge">100% AIR-GAPPED &bull; ON-DEVICE APPLE SILICON</span>
-    <h1>DealAegis Official Overview &amp; Support</h1>
-    <p class="sub">
-      Zero-cloud M&amp;A, VC Term Sheet &amp; cross-border contract audit workbench for iPhone, iPhone Duo, iPad, and Mac.
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="skip">Skip to main content</a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">DA</span>
+        <span>DealAegis</span>
+      </a>
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#features" data-i18n="navFeatures">Features</a></li>
+            <li><a href="#whats-new" data-i18n="navNew">What’s New 2.0</a></li>
+            <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+            <li><a href="privacy.html" data-i18n="navPrivacy">Privacy</a></li>
+          </ul>
+        </nav>
+        <div class="lang-wrap">
+          <label for="lang-select" class="lang-label" data-i18n="langLabel">Language</label>
+          <select id="lang-select" name="lang" class="brand-select">
+            <option value="en">English</option>
+            <option value="zh-Hant">繁體中文</option>
+            <option value="zh-Hans">简体中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <span class="badge" data-i18n="badge">100% Air-Gapped • Apple Silicon iPhone, iPad &amp; Mac</span>
+    <h1 data-i18n="heroTitle">Offline M&amp;A, Term Sheet &amp; Contract Forensic Vault</h1>
+    <p class="lead" data-i18n="heroLead">
+      Spot poison pills, reconcile pitch deck metrics against audited P&amp;L footnotes, compare v1/v2 redlines, and seal confidential deals in a hardware-encrypted Face ID vault — with zero bytes sent to any cloud server.
     </p>
-
-    <div class="grid">
-      <div class="card">
-        <h3>100% Local Processing</h3>
-        <p>Every PDF parse, Vision OCR scan, and semantic clause check executes strictly inside local Apple Silicon RAM — works seamlessly in Airplane Mode.</p>
-      </div>
-      <div class="card">
-        <h3>Financial Cross-Checks</h3>
-        <p>Catches ARR &amp; gross margin contradictions between pitch decks and audited P&amp;L footnotes with interactive M&amp;A Exit Waterfall math.</p>
-      </div>
-      <div class="card">
-        <h3>Biometric AES-256 Vault</h3>
-        <p>Imported private documents are sealed locally with hardware Keychain keys protected by Face ID, Touch ID, or device passcode.</p>
-      </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://apps.apple.com/app/id6836598757" target="_blank" rel="noopener noreferrer" data-i18n="ctaStore">Download on the App Store (iPhone, iPad &amp; Mac)</a>
+      <a class="btn btn-secondary" href="privacy.html" data-i18n="ctaPrivacy">Read Zero-Cloud Privacy Policy</a>
     </div>
 
-    <div class="support-box">
-      <h2 style="margin-top:0;">Technical &amp; Billing Support</h2>
+    <section id="features">
+      <h2 data-i18n="featuresHeading">Core Forensic Capabilities</h2>
+      <div class="grid">
+        <article class="card">
+          <h3 data-i18n="f1Title">Spatial PDF Risk Radar</h3>
+          <p data-i18n="f1Desc">Every flagged risk jumps directly to its exact PDF bounding-box citation (Anchor-ID) with ready-to-paste defensive counter-clauses.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f2Title">Financial Cross-Check &amp; Exit Waterfall</h3>
+          <p data-i18n="f2Desc">Reconciles ARR and gross-margin claims against P&amp;L footnotes, paired with an interactive liquidation preference and payout simulator.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f3Title">Dual-PDF v1/v2 Redline Diff</h3>
+          <p data-i18n="f3Desc">Surfaces deleted liability caps, newly inserted unilateral waivers, and silent governing-law shifts between counterparty revisions.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f4Title">Biometric AES-256-GCM Vault</h3>
+          <p data-i18n="f4Desc">Imported private deal rooms stay encrypted locally via Apple Keychain protected by Face ID, Touch ID, or device passcode.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="whats-new">
+      <h2 data-i18n="v2Heading">New in DealAegis 2.0</h2>
+      <div class="grid">
+        <article class="card">
+          <h3 data-i18n="n1Title">8 Full Languages &amp; Regional PDFs</h3>
+          <p data-i18n="n1Desc">Now includes Korean, French, and Spanish alongside EN, Traditional/Simplified Chinese, Japanese, and German — with automatic US Letter &amp; A4 annotated PDF reports.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="n2Title">Reversible PII Redactor &amp; .vhpack v3.0</h3>
+          <p data-i18n="n2Desc">Automatically scrubs multi-country IDs (SSN, IBAN, KR RRN, TW ID, NINO, DNI, NIR) and seals shareable audit envelopes with SHA-256 tamper verification.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="n3Title">Optional Private VajraHowly Hub Bridge</h3>
+          <p data-i18n="n3Desc">OFF by default. Optionally pair with your own Mac running VajraHowly Hub over private LAN (in-RAM zero-retention) with deterministic Anchor-ID anti-hallucination verification.</p>
+        </article>
+      </div>
+      <ul class="pill-row" aria-label="Supported jurisdictions">
+        <li>US (DE/CA)</li>
+        <li>Taiwan</li>
+        <li>Japan</li>
+        <li>Germany</li>
+        <li>Korea</li>
+        <li>France</li>
+        <li>Spain</li>
+        <li>Singapore &amp; HK</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2 data-i18n="faqHeading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details name="dealaegis-faq" open>
+          <summary data-i18n="q1">Does DealAegis really work in Airplane Mode?</summary>
+          <p data-i18n="a1">Yes. 100% of PDF extraction, Vision OCR, clause risk auditing, v1/v2 redline diffs, PII redaction, and AES-256 vault storage run strictly on-device. An internet connection is only used when you purchase or restore subscriptions via Apple StoreKit 2.</p>
+        </details>
+        <details name="dealaegis-faq">
+          <summary data-i18n="q2">How are DealAegis Pro plans billed and managed?</summary>
+          <p data-i18n="a2">DealAegis offers optional Pro Monthly and Pro Annual auto-renewable subscriptions via Apple StoreKit 2. Live regional pricing, billing cadence, and any introductory eligibility are fetched directly from the App Store inside the app. Subscriptions auto-renew unless canceled at least 24 hours before renewal in Apple ID Account Settings.</p>
+        </details>
+        <details name="dealaegis-faq">
+          <summary data-i18n="q3">Is VajraHowly Hub required to use DealAegis 2.0?</summary>
+          <p data-i18n="a3">No. DealAegis 2.0 runs completely standalone and air-gapped out of the box. Pairing with your own private Mac running VajraHowly Hub over local Wi-Fi is 100% optional and disabled by default.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="support-box" aria-labelledby="support-heading">
+      <h2 id="support-heading" data-i18n="supportHeading">Technical &amp; Compliance Support</h2>
+      <p data-i18n="supportBody">
+        Need help with DealAegis (Bundle ID: com.vajrahowly.dealaegis), enterprise evaluation, StoreKit billing, or air-gap security verification? Contact our team directly:
+      </p>
       <p>
-        Need assistance with DealAegis (Bundle ID: <code>com.vajrahowly.dealaegis</code>), subscription billing, enterprise onboarding, or privacy inquiries?<br>
-        <strong>Support Email:</strong> <a class="teal" href="mailto:howly7777777@gmail.com">howly7777777@gmail.com</a>
+        <strong data-i18n="supportEmailLabel">Support Email:</strong>
+        <a class="inline-link" href="mailto:howly7777777@gmail.com">howly7777777@gmail.com</a>
       </p>
-      <p style="color:#94a3b8; font-size:0.9rem; margin-bottom:0;">
-        Typical response time: within 24–48 business hours (EN / 繁體中文 / 简体中文 / 日本語 / Deutsch).
-      </p>
-    </div>
-
-    <h2>Frequently Asked Questions</h2>
-    <div class="faq">
-      <h3>Why does DealAegis work offline, and when is internet required?</h3>
-      <p>100% of PDF auditing, OCR, redline diffs, and AES-256 vault storage run locally offline. An internet connection is only needed when initiating an App Store purchase or Restore Purchases via StoreKit 2.</p>
-    </div>
-    <div class="faq">
-      <h3>How are Pro Monthly ($37.99/mo) &amp; Pro Annual ($249.99/yr) subscriptions billed?</h3>
-      <p>Subscriptions are billed via your Apple ID upon confirmation (eligible Annual subscribers receive a 14-day free trial) and auto-renew unless canceled at least 24 hours prior in Apple ID Account Settings. Governed by the official <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>.</p>
-    </div>
-    <div class="faq">
-      <h3>What if I cancel Face ID / Touch ID unlock on the Lock Screen?</h3>
-      <p>Private imported cases stay sealed in AES-256-GCM encrypted storage, and you can tap “Return to Public Demos” at any time to browse public demo rooms and templates without unlocking.</p>
-    </div>
-
-    <nav>
-      <a href="privacy.html">Privacy Policy (Zero Data Collection)</a>
-      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a>
-      <a href="mailto:howly7777777@gmail.com">Email Support (howly7777777@gmail.com)</a>
-    </nav>
-
-    <footer>
-      &copy; 2026 VajraHowly &bull; Bundle ID: com.vajrahowly.dealaegis &bull; Commercial decision-support software only; outputs do not constitute formal legal representation, CPA audit opinions, or financial advice.
-    </footer>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <nav class="footer-nav" aria-label="Legal and support">
+        <a href="https://apps.apple.com/app/id6836598757" target="_blank" rel="noopener noreferrer" data-i18n="footStore">App Store</a>
+        <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer" data-i18n="footEula">Terms of Use (Apple Standard EULA)</a>
+        <a href="mailto:howly7777777@gmail.com" data-i18n="footSupport">Email Support</a>
+      </nav>
+      <p data-i18n="disclaimer">
+        © 2026 VajraHowly • Bundle ID: com.vajrahowly.dealaegis • Commercial decision-support software only; outputs do not constitute formal legal representation, CPA audit opinions, or investment advice.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const COPY = {
+      en: {
+        title: "DealAegis — Offline M&A & Contract Audit Vault",
+        skip: "Skip to main content",
+        navFeatures: "Features", navNew: "What’s New 2.0", navFaq: "FAQ", navPrivacy: "Privacy", langLabel: "Language",
+        badge: "100% Air-Gapped • Apple Silicon iPhone, iPad & Mac",
+        heroTitle: "Offline M&A, Term Sheet & Contract Forensic Vault",
+        heroLead: "Spot poison pills, reconcile pitch deck metrics against audited P&L footnotes, compare v1/v2 redlines, and seal confidential deals in a hardware-encrypted Face ID vault — with zero bytes sent to any cloud server.",
+        ctaStore: "Download on the App Store (iPhone, iPad & Mac)",
+        ctaPrivacy: "Read Zero-Cloud Privacy Policy",
+        featuresHeading: "Core Forensic Capabilities",
+        f1Title: "Spatial PDF Risk Radar",
+        f1Desc: "Every flagged risk jumps directly to its exact PDF bounding-box citation (Anchor-ID) with ready-to-paste defensive counter-clauses.",
+        f2Title: "Financial Cross-Check & Exit Waterfall",
+        f2Desc: "Reconciles ARR and gross-margin claims against P&L footnotes, paired with an interactive liquidation preference and payout simulator.",
+        f3Title: "Dual-PDF v1/v2 Redline Diff",
+        f3Desc: "Surfaces deleted liability caps, newly inserted unilateral waivers, and silent governing-law shifts between counterparty revisions.",
+        f4Title: "Biometric AES-256-GCM Vault",
+        f4Desc: "Imported private deal rooms stay encrypted locally via Apple Keychain protected by Face ID, Touch ID, or device passcode.",
+        v2Heading: "New in DealAegis 2.0",
+        n1Title: "8 Full Languages & Regional PDFs",
+        n1Desc: "Now includes Korean, French, and Spanish alongside EN, Traditional/Simplified Chinese, Japanese, and German — with automatic US Letter & A4 annotated PDF reports.",
+        n2Title: "Reversible PII Redactor & .vhpack v3.0",
+        n2Desc: "Automatically scrubs multi-country IDs (SSN, IBAN, KR RRN, TW ID, NINO, DNI, NIR) and seals shareable audit envelopes with SHA-256 tamper verification.",
+        n3Title: "Optional Private VajraHowly Hub Bridge",
+        n3Desc: "OFF by default. Optionally pair with your own Mac running VajraHowly Hub over private LAN (in-RAM zero-retention) with deterministic Anchor-ID anti-hallucination verification.",
+        faqHeading: "Frequently Asked Questions",
+        q1: "Does DealAegis really work in Airplane Mode?",
+        a1: "Yes. 100% of PDF extraction, Vision OCR, clause risk auditing, v1/v2 redline diffs, PII redaction, and AES-256 vault storage run strictly on-device. An internet connection is only used when you purchase or restore subscriptions via Apple StoreKit 2.",
+        q2: "How are DealAegis Pro plans billed and managed?",
+        a2: "DealAegis offers optional Pro Monthly and Pro Annual auto-renewable subscriptions via Apple StoreKit 2. Live regional pricing, billing cadence, and any introductory eligibility are fetched directly from the App Store inside the app. Subscriptions auto-renew unless canceled at least 24 hours before renewal in Apple ID Account Settings.",
+        q3: "Is VajraHowly Hub required to use DealAegis 2.0?",
+        a3: "No. DealAegis 2.0 runs completely standalone and air-gapped out of the box. Pairing with your own private Mac running VajraHowly Hub over local Wi-Fi is 100% optional and disabled by default.",
+        supportHeading: "Technical & Compliance Support",
+        supportBody: "Need help with DealAegis (Bundle ID: com.vajrahowly.dealaegis), enterprise evaluation, StoreKit billing, or air-gap security verification? Contact our team directly:",
+        supportEmailLabel: "Support Email:",
+        footStore: "App Store", footPrivacy: "Privacy Policy", footEula: "Terms of Use (Apple Standard EULA)", footSupport: "Email Support",
+        disclaimer: "© 2026 VajraHowly • Bundle ID: com.vajrahowly.dealaegis • Commercial decision-support software only; outputs do not constitute formal legal representation, CPA audit opinions, or investment advice."
+      },
+      "zh-Hant": {
+        title: "DealAegis — 離線併購與合約盡調審計金庫",
+        skip: "跳至主要內容",
+        navFeatures: "核心功能", navNew: "2.0 全新進化", navFaq: "常見問題", navPrivacy: "隱私權政策", langLabel: "語言",
+        badge: "100% 實體斷網離線 • Apple 晶片 iPhone / iPad / Mac",
+        heroTitle: "離線併購、投資條款與合約鑑識審計金庫",
+        heroLead: "快速揪出霸王條款、交叉驗算簡報 ARR 與損益表附錄矛盾、比對 v1/v2 紅線增刪，並以 Face ID 與 AES-256 加密封存於本機金庫——全程零雲端上傳。",
+        ctaStore: "前往 App Store 下載（iPhone / iPad / Mac）",
+        ctaPrivacy: "檢視零雲端隱私權政策",
+        featuresHeading: "核心鑑識與審計能力",
+        f1Title: "PDF 黃金座標風險雷達",
+        f1Desc: "點擊每張風險卡片即精準跳轉至原檔 PDF 座標框（Anchor-ID），同步提供可直接貼上的防禦反制條款。",
+        f2Title: "財報交叉驗算與出場瀑布模擬",
+        f2Desc: "自動揭露募資簡報與審計財報附錄的毛利／ARR 矛盾，搭配互動式併購清算優先權瀑布試算。",
+        f3Title: "v1 / v2 雙檔紅線比對",
+        f3Desc: "即刻揭穿對方回傳稿中暗中刪除的賠償上限、單方棄權條款與管轄法律漂移。",
+        f4Title: "生物辨識 AES-256-GCM 本機金庫",
+        f4Desc: "匯入的私密專案透過 Apple Keychain 硬體金鑰加密保存於本機，並受 Face ID／Touch ID 保護。",
+        v2Heading: "DealAegis 2.0 全新升級",
+        n1Title: "8 國完整語系與區域紙張 PDF 報告",
+        n1Desc: "新增韓語、法語、西班牙語（連同繁中、簡中、英、日、德共 8 語），自動依地區輸出 US Letter 或 A4 批註 PDF 報告。",
+        n2Title: "跨國可逆去識別化與 .vhpack v3.0 封裝",
+        n2Desc: "自動遮罩多國身分識別與 IBAN／個資，並以 SHA-256 防竄改雜湊封裝可交換審計檔案。",
+        n3Title: "選配私人區網 VajraHowly Hub 橋接",
+        n3Desc: "預設完全關閉。需要深度長合約比對時，可選配連結您自家區網 Mac 上的 VajraHowly Hub（記憶體零落盤），且強制通過 Anchor-ID 防幻覺驗證。",
+        faqHeading: "常見問題",
+        q1: "DealAegis 真的能在飛航模式下完整運作嗎？",
+        a1: "是的。PDF 解析、Vision OCR、條款風險稽核、v1/v2 紅線比對、PII 遮罩與 AES-256 金庫皆 100% 於本機離線執行；僅在透過 Apple StoreKit 2 購買或回復訂閱時需要網路。",
+        q2: "DealAegis Pro 訂閱方案如何計費與管理？",
+        a2: "App 內透過 Apple StoreKit 2 提供 Pro 月訂與年訂方案，實際地區定價、計費週期與試用資格均即時向 App Store 抓取顯示。除非於續約前至少 24 小時在 Apple ID 帳號設定取消，否則將自動續訂。",
+        q3: "使用 DealAegis 2.0 需要搭配 VajraHowly Hub 嗎？",
+        a3: "完全不需要。DealAegis 2.0 預設即為 100% 獨立離線運作，連結家中區網 Mac 的 VajraHowly Hub 為完全選用之進階加速功能。",
+        supportHeading: "技術支援與合規驗證",
+        supportBody: "若對 DealAegis（Bundle ID: com.vajrahowly.dealaegis）、企業評估、StoreKit 帳務或斷網安全有任何疑問，歡迎來信聯繫：",
+        supportEmailLabel: "支援信箱：",
+        footStore: "App Store 下載", footPrivacy: "隱私權政策", footEula: "使用條款（Apple 標準 EULA）", footSupport: "聯絡支援",
+        disclaimer: "© 2026 VajraHowly • Bundle ID: com.vajrahowly.dealaegis • 本軟體僅供商業決策輔助參考，不構成正式律師法律意見、會計師簽證或投資建議。"
+      },
+      "zh-Hans": {
+        title: "DealAegis — 离线并购与合约尽调审计金库",
+        skip: "跳至主要内容",
+        navFeatures: "核心功能", navNew: "2.0 全新升级", navFaq: "常见问题", navPrivacy: "隐私政策", langLabel: "语言",
+        badge: "100% 物理断网离线 • Apple 芯片 iPhone / iPad / Mac",
+        heroTitle: "离线并购、投资条款与合同鉴识审计金库",
+        heroLead: "快速揪出霸王条款、交叉核对商业计划书与损益表附录矛盾、对比 v1/v2 红线增删，并以 Face ID 与 AES-256 加密封存于本机金库——全程零云端上传。",
+        ctaStore: "前往 App Store 下载（iPhone / iPad / Mac）",
+        ctaPrivacy: "查看零云端隐私政策",
+        featuresHeading: "核心鉴识与审计能力",
+        f1Title: "PDF 黄金坐标风险雷达",
+        f1Desc: "点击每张风险卡片即可精准跳转至原档 PDF 坐标框（Anchor-ID），同步提供可直接复制的防御反制条款。",
+        f2Title: "财报交叉核对与退出瀑布模拟",
+        f2Desc: "自动揭露融资简报与审计财报附录的毛利／ARR 矛盾，搭配交互式并购清算优先权瀑布测算。",
+        f3Title: "v1 / v2 双文档红线对比",
+        f3Desc: "即刻发现对方回传稿中暗中删除的赔偿上限、单方弃权条款与管辖法律漂移。",
+        f4Title: "生物识别 AES-256-GCM 本机金库",
+        f4Desc: "导入的私密项目通过 Apple Keychain 硬件密钥加密保存在本机，并受 Face ID／Touch ID 保护。",
+        v2Heading: "DealAegis 2.0 全新升级",
+        n1Title: "8 国完整语言与区域纸张 PDF 报告",
+        n1Desc: "新增韩语、法语、西班牙语（共 8 语），自动按地区输出 US Letter 或 A4 批注 PDF 报告。",
+        n2Title: "跨国可逆去标识化与 .vhpack v3.0 封装",
+        n2Desc: "自动脱敏多国证件号与 IBAN／隐私信息，并以 SHA-256 防篡改校验封装可交换审计档案。",
+        n3Title: "选配私人局域网 VajraHowly Hub 桥接",
+        n3Desc: "默认完全关闭。需要深度长合同比对时，可选配连接自有局域网 Mac 上的 VajraHowly Hub（内存零落盘），并强制通过 Anchor-ID 防幻觉校验。",
+        faqHeading: "常见问题",
+        q1: "DealAegis 真的能在飞行模式下完整运行吗？",
+        a1: "是的。PDF 解析、Vision OCR、条款风险稽核、v1/v2 红线对比、PII 脱敏与 AES-256 金库均 100% 于本机离线执行；仅在通过 Apple StoreKit 2 购买或恢复订阅时需要联网。",
+        q2: "DealAegis Pro 订阅方案如何计费与管理？",
+        a2: "应用内通过 Apple StoreKit 2 提供 Pro 月度与年度自动续期订阅，实时地区价格与试用资格均直接由 App Store 拉取显示。可在续期前至少 24 小时于 Apple ID 账户设置取消。",
+        q3: "使用 DealAegis 2.0 必须配合 VajraHowly Hub 吗？",
+        a3: "完全不需要。DealAegis 2.0 默认即 100% 独立离线运行，连接自有局域网 Mac 的 VajraHowly Hub 为完全可选的进阶加速功能。",
+        supportHeading: "技术支持与合规验证",
+        supportBody: "如对 DealAegis（Bundle ID: com.vajrahowly.dealaegis）、企业评估、StoreKit 账单或离线安全有任何疑问，欢迎联系我们：",
+        supportEmailLabel: "支持邮箱：",
+        footStore: "App Store 下载", footPrivacy: "隐私政策", footEula: "使用条款（Apple 标准 EULA）", footSupport: "联系支持",
+        disclaimer: "© 2026 VajraHowly • Bundle ID: com.vajrahowly.dealaegis • 本软件仅供商业决策辅助参考，不构成正式法律意见、会计师审计或投资建议。"
+      },
+      ja: {
+        title: "DealAegis — 完全オフライン M&A・契約監査金庫",
+        skip: "メインコンテンツへ移動",
+        navFeatures: "主な機能", navNew: "2.0 の新機能", navFaq: "よくある質問", navPrivacy: "プライバシー", langLabel: "言語",
+        badge: "100% エアギャップ • Apple Silicon iPhone / iPad / Mac",
+        heroTitle: "完全オフライン M&A・投資契約・法務監査ワークベンチ",
+        heroLead: "不利条項の検知、ピッチ資料と損益計算書注記の矛盾チェック、v1/v2 赤入れ差分比較、Face ID AES-256 金庫でのローカル保護をクラウド送信ゼロで完結します。",
+        ctaStore: "App Store でダウンロード（iPhone / iPad / Mac）",
+        ctaPrivacy: "ゼロクラウド・プライバシーポリシー",
+        featuresHeading: "中核の監査機能",
+        f1Title: "PDF 座標連動リスクレーダー",
+        f1Desc: "検出リスクをタップすると元 PDF の該当箇所（Anchor-ID）へ即ジャンプし、対抗条文案をワンタップでコピーできます。",
+        f2Title: "財務クロスチェック＆イグジット・ウォーターフォール",
+        f2Desc: "ARR や粗利率の記載矛盾を検出し、インタラクティブな清算優先権シミュレーションで手取り額を試算します。",
+        f3Title: "v1 / v2 契約書レッドライン比較",
+        f3Desc: "相手方修正稿で密かに削除された賠償上限や一方的免責、準拠法の変更を瞬時に可視化します。",
+        f4Title: "生体認証 AES-256-GCM 金庫",
+        f4Desc: "取り込んだ機密案件は Apple Keychain 鍵で端末内に暗号化保存され、Face ID / Touch ID で保護されます。",
+        v2Heading: "DealAegis 2.0 の新機能",
+        n1Title: "8 言語フル対応＆A4 / US Letter 監査 PDF",
+        n1Desc: "韓国語・フランス語・スペイン語を追加し全 8 言語に対応。地域に応じた A4 / US Letter 注釈付き PDF を自動出力します。",
+        n2Title: "多国籍 PII 自動マスキング＆.vhpack v3.0",
+        n2Desc: "各国の識別番号や IBAN を可逆マスキングし、SHA-256 改ざん検証付きの交換パッケージを出力できます。",
+        n3Title: "任意のプライベート LAN VajraHowly Hub 連携",
+        n3Desc: "既定ではオフ。社内・自宅 LAN のご自身の Mac（VajraHowly Hub）と任意連携し、RAM ゼロ保持＋Anchor-ID 検証でさらに深い監査が可能です。",
+        faqHeading: "よくある質問",
+        q1: "機内モードでも本当にすべての監査機能が使えますか？",
+        a1: "はい。PDF 解析、Vision OCR、条項チェック、v1/v2 差分、PII マスキング、AES-256 保存はすべて端末内のみで動作します。通信は StoreKit 2 での購入・復元時のみです。",
+        q2: "Pro プランの課金と管理方法を教えてください。",
+        a2: "App 内にて Apple StoreKit 2 経由の月額・年額プランを提供しています。最新の地域価格や適用条件は App Store から自動取得されます。更新 24 時間前までに Apple ID 設定で解約できます。",
+        q3: "DealAegis 2.0 の利用に VajraHowly Hub は必須ですか？",
+        a3: "いいえ。DealAegis 2.0 は単体・完全オフラインで完結します。VajraHowly Hub 連携は既定で無効の任意機能です。",
+        supportHeading: "技術・コンプライアンスサポート",
+        supportBody: "DealAegis（Bundle ID: com.vajrahowly.dealaegis）の導入相談、課金、セキュリティ確認はお気軽にご連絡ください。",
+        supportEmailLabel: "サポートメール：",
+        footStore: "App Store", footPrivacy: "プライバシーポリシー", footEula: "利用規約（Apple 標準 EULA）", footSupport: "メールサポート",
+        disclaimer: "© 2026 VajraHowly • Bundle ID: com.vajrahowly.dealaegis • 本アプリは商業上の意思決定支援ツールであり、正式な法的助言・会計監査意見・投資助言を提供するものではありません。"
+      },
+      ko: {
+        title: "DealAegis — 오프라인 M&A 및 계약 감사 금고",
+        skip: "본문으로 건너뛰기",
+        navFeatures: "핵심 기능", navNew: "2.0 새 기능", navFaq: "자주 묻는 질문", navPrivacy: "개인정보", langLabel: "언어",
+        badge: "100% 에어갭 오프라인 • Apple Silicon iPhone · iPad · Mac",
+        heroTitle: "오프라인 M&A · 텀시트 · 계약 정밀 감사 금고",
+        heroLead: "독소 조항 탐지, IR 자료와 손익계산서 주석의 수치 모순 교차 검증, v1/v2 수정본 레드라인 비교, Face ID AES-256 금고 보관을 클라우드 전송 0바이트로 처리합니다.",
+        ctaStore: "App Store에서 다운로드 (iPhone · iPad · Mac)",
+        ctaPrivacy: "제로 클라우드 개인정보 처리방침",
+        featuresHeading: "핵심 감사 역량",
+        f1Title: "공간 좌표 PDF 리스크 레이더",
+        f1Desc: "탐지된 리스크를 탭하면 원본 PDF의 정확한 좌표(Anchor-ID)로 이동하며 즉시 복사 가능한 방어 조항을 제안합니다.",
+        f2Title: "재무 교차 검증 및 엑시트 워터폴",
+        f2Desc: "ARR과 매출총이익률 불일치를 자동 포착하고 청산우선권 워터폴 시뮬레이터로 실수령액을 계산합니다.",
+        f3Title: "v1 / v2 이중 PDF 레드라인 비교",
+        f3Desc: "상대방 수정본에서 삭제된 책임 한도, 새로 추가된 일방적 면책 및 준거법 변경을 즉시 포착합니다.",
+        f4Title: "생체인증 AES-256-GCM 금고",
+        f4Desc: "가져온 비공개 딜 룸은 Apple Keychain 하드웨어 키로 로컬 암호화되어 Face ID / Touch ID로 보호됩니다.",
+        v2Heading: "DealAegis 2.0 새로운 기능",
+        n1Title: "한국어 포함 8개 언어 및 A4/Letter PDF",
+        n1Desc: "한국어, 프랑스어, 스페인어가 새로 추가되어 8개 언어를 지원하며 지역에 맞는 A4 / US Letter 주석 PDF를 내보냅니다.",
+        n2Title: "다국가 PII 가역 마스킹 및 .vhpack v3.0",
+        n2Desc: "주민등록번호, IBAN 등 글로벌 식별자를 자동 비식별화하고 SHA-256 무결성 검증 교환 패키지를 생성합니다.",
+        n3Title: "선택형 사설 LAN VajraHowly Hub 브리지",
+        n3Desc: "기본값은 꺼짐입니다. 필요 시 로컬 Wi-Fi의 개인 Mac(VajraHowly Hub)과 연결해 RAM 무저장 심층 감사 및 Anchor-ID 환각 차단 검증을 활용할 수 있습니다.",
+        faqHeading: "자주 묻는 질문",
+        q1: "비행기 모드에서도 모든 감사 기능이 작동하나요?",
+        a1: "네. PDF 추출, Vision OCR, 조항 감사, 레드라인 비교, PII 마스킹, AES-256 금고 저장이 모두 기기 내에서만 실행됩니다. 인터넷은 StoreKit 2 구독 결제·복원 시에만 필요합니다.",
+        q2: "Pro 구독 요금과 관리는 어떻게 이루어지나요?",
+        a2: "앱 내 Apple StoreKit 2를 통해 월간 및 연간 구독을 제공하며, 실시간 지역 가격과 혜택은 App Store에서 직접 불러옵니다. 갱신 24시간 전까지 Apple ID 설정에서 언제든 해지할 수 있습니다.",
+        q3: "DealAegis 2.0 사용에 VajraHowly Hub가 필수인가요?",
+        a3: "아니요. DealAegis 2.0은 단독 에어갭 앱으로 완벽히 동작하며 VajraHowly Hub 연동은 기본 비활성화된 선택 기능입니다.",
+        supportHeading: "기술 및 보안 컴플라이언스 지원",
+        supportBody: "DealAegis(Bundle ID: com.vajrahowly.dealaegis) 도입 문의, 결제 또는 오프라인 보안 검증이 필요하시면 아래로 연락해 주세요:",
+        supportEmailLabel: "지원 이메일:",
+        footStore: "App Store", footPrivacy: "개인정보 처리방침", footEula: "이용약관 (Apple 표준 EULA)", footSupport: "이메일 지원",
+        disclaimer: "© 2026 VajraHowly • Bundle ID: com.vajrahowly.dealaegis • 본 소프트웨어는 상업적 의사결정 지원 도구이며 공식 법률 자문, 회계 감사 의견 또는 투자 자문이 아닙니다."
+      },
+      de: {
+        title: "DealAegis — Offline M&A- & Vertragsprüfungs-Tresor",
+        skip: "Zum Hauptinhalt springen",
+        navFeatures: "Funktionen", navNew: "Neu in 2.0", navFaq: "FAQ", navPrivacy: "Datenschutz", langLabel: "Sprache",
+        badge: "100 % Air-Gapped • Apple Silicon iPhone, iPad & Mac",
+        heroTitle: "Offline M&A-, Term-Sheet- & Vertrags-Prüfungstresor",
+        heroLead: "Erkennen Sie Risikoklauseln, gleichen Sie Pitch-Deck-Kennzahlen mit GuV-Fußnoten ab, vergleichen Sie v1/v2-Redlines und versiegeln Sie Mandate im Face-ID-AES-256-Tresor – komplett ohne Cloud.",
+        ctaStore: "Im App Store laden (iPhone, iPad & Mac)",
+        ctaPrivacy: "Zero-Cloud-Datenschutz lesen",
+        featuresHeading: "Kernfunktionen der Forensik",
+        f1Title: "PDF-Risikoradar mit Koordinaten-Ankern",
+        f1Desc: "Jeder Fund springt exakt zur PDF-Fundstelle (Anchor-ID) inklusive kopierfertiger Gegenklauseln.",
+        f2Title: "Finanz-Abgleich & Exit-Wasserfall",
+        f2Desc: "Deckt ARR- und Margen-Widersprüche auf und simuliert Liquidationspräferenzen interaktiv.",
+        f3Title: "v1/v2-Redline-Vergleich",
+        f3Desc: "Erkennt gestrichene Haftungsobergrenzen, einseitige Verzichte und still geänderte Gerichtsstände.",
+        f4Title: "Biometrischer AES-256-GCM-Tresor",
+        f4Desc: "Importierte Mandate werden lokal über Apple Keychain verschlüsselt und per Face ID / Touch ID geschützt.",
+        v2Heading: "Neu in DealAegis 2.0",
+        n1Title: "8 Sprachen & A4-/US-Letter-PDFs",
+        n1Desc: "Jetzt auch auf Koreanisch, Französisch und Spanisch (insgesamt 8 Sprachen) samt automatischer A4-/Letter-PDF-Berichte.",
+        n2Title: "Reversibler PII-Schwärzer & .vhpack v3.0",
+        n2Desc: "Schwärzt IBAN, Ausweis- und Steuernummern automatisch und erzeugt SHA-256-geprüfte Austauschpakete.",
+        n3Title: "Optionale lokale VajraHowly-Hub-Brücke",
+        n3Desc: "Standardmäßig deaktiviert. Optional mit eigenem Mac im lokalen LAN (RAM-Zero-Retention) und Anchor-ID-Prüfung koppelbar.",
+        faqHeading: "Häufige Fragen",
+        q1: "Funktioniert DealAegis vollständig im Flugmodus?",
+        a1: "Ja. PDF-Analyse, Vision OCR, Klauselprüfung, Redline-Diff, PII-Schwärzung und AES-256-Tresor laufen zu 100 % lokal. Internet wird nur für StoreKit-2-Käufe oder -Wiederherstellungen genutzt.",
+        q2: "Wie werden Pro-Abonnements abgerechnet?",
+        a2: "Optionale Monats- und Jahresabos laufen über Apple StoreKit 2. Aktuelle regionale Preise und Konditionen werden live aus dem App Store geladen. Kündigung bis 24 Stunden vor Verlängerung in den Apple-ID-Einstellungen.",
+        q3: "Ist VajraHowly Hub für DealAegis 2.0 erforderlich?",
+        a3: "Nein. DealAegis 2.0 funktioniert vollständig eigenständig und air-gapped. Die lokale Hub-Kopplung ist rein optional.",
+        supportHeading: "Technischer & Compliance-Support",
+        supportBody: "Fragen zu DealAegis (Bundle ID: com.vajrahowly.dealaegis), Abrechnung oder Air-Gap-Prüfung? Kontaktieren Sie uns direkt:",
+        supportEmailLabel: "Support-E-Mail:",
+        footStore: "App Store", footPrivacy: "Datenschutz", footEula: "Nutzungsbedingungen (Apple Standard EULA)", footSupport: "E-Mail-Support",
+        disclaimer: "© 2026 VajraHowly • Bundle ID: com.vajrahowly.dealaegis • Ausschließlich kaufmännische Entscheidungsunterstützung; ersetzt keine Rechts-, Steuer- oder Wirtschaftsprüfungsberatung."
+      },
+      fr: {
+        title: "DealAegis — Coffre-fort d’audit M&A et contrats hors ligne",
+        skip: "Aller au contenu principal",
+        navFeatures: "Fonctionnalités", navNew: "Nouveautés 2.0", navFaq: "FAQ", navPrivacy: "Confidentialité", langLabel: "Langue",
+        badge: "100 % Air-Gapped • Apple Silicon iPhone, iPad & Mac",
+        heroTitle: "Coffre-fort hors ligne d’audit M&A, Term Sheets et contrats",
+        heroLead: "Repérez les clauses toxiques, croisez les chiffres de vos decks avec les notes comptables, comparez les révisions v1/v2 et scellez vos dossiers par Face ID AES-256 — zéro octet dans le cloud.",
+        ctaStore: "Télécharger sur l’App Store (iPhone, iPad & Mac)",
+        ctaPrivacy: "Politique de confidentialité zéro cloud",
+        featuresHeading: "Capacités d’audit clés",
+        f1Title: "Radar de risques à ancrage PDF",
+        f1Desc: "Chaque alerte renvoie directement au cadre exact du PDF (Anchor-ID) avec des contre-clauses défensives prêtes à copier.",
+        f2Title: "Croisement financier & Waterfall de sortie",
+        f2Desc: "Détecte les écarts d’ARR et de marge brute et simule de manière interactive les préférences de liquidation.",
+        f3Title: "Comparateur Redline v1/v2",
+        f3Desc: "Met en évidence les plafonds de responsabilité supprimés, renonciations unilatérales et changements de juridiction.",
+        f4Title: "Coffre biométrique AES-256-GCM",
+        f4Desc: "Les dossiers importés restent chiffrés localement dans le Trousseau Apple, protégés par Face ID ou Touch ID.",
+        v2Heading: "Nouveautés de DealAegis 2.0",
+        n1Title: "8 langues complètes & rapports PDF A4 / US Letter",
+        n1Desc: "Inclut désormais le français, l’espagnol et le coréen (8 langues au total) avec export PDF annoté A4 ou US Letter.",
+        n2Title: "Masquage PII réversible & .vhpack v3.0",
+        n2Desc: "Anonymise automatiquement NIR, IBAN et identifiants internationaux et scelle vos paquets d’audit en SHA-256.",
+        n3Title: "Pont LAN privé optionnel VajraHowly Hub",
+        n3Desc: "Désactivé par défaut. Associez votre propre Mac en réseau local (zéro rétention RAM) avec vérification anti-hallucination par Anchor-ID.",
+        faqHeading: "Questions fréquentes",
+        q1: "DealAegis fonctionne-t-il réellement en mode Avion ?",
+        a1: "Oui. L’extraction PDF, Vision OCR, l’audit de clauses, le comparateur v1/v2, le masquage PII et le coffre AES-256 s’exécutent 100 % sur l’appareil. Internet sert uniquement aux achats/restaurations StoreKit 2.",
+        q2: "Comment fonctionnent les abonnements Pro ?",
+        a2: "Des abonnements mensuels et annuels optionnels sont gérés via Apple StoreKit 2. Les tarifs régionaux en direct s’affichent dans l’app depuis l’App Store. Résiliable 24 h avant renouvellement dans les réglages Apple ID.",
+        q3: "VajraHowly Hub est-il nécessaire pour DealAegis 2.0 ?",
+        a3: "Non. DealAegis 2.0 est 100 % autonome et hors ligne par défaut. L’association avec VajraHowly Hub est entièrement optionnelle.",
+        supportHeading: "Support technique et conformité",
+        supportBody: "Besoin d’aide pour DealAegis (Bundle ID : com.vajrahowly.dealaegis), la facturation StoreKit ou la vérification air-gap ? Écrivez-nous :",
+        supportEmailLabel: "E-mail de support :",
+        footStore: "App Store", footPrivacy: "Confidentialité", footEula: "Conditions d’utilisation (EULA standard Apple)", footSupport: "Support par e-mail",
+        disclaimer: "© 2026 VajraHowly • Bundle ID : com.vajrahowly.dealaegis • Logiciel d’aide à la décision commerciale uniquement ; ne constitue pas un conseil juridique, comptable ou financier."
+      },
+      es: {
+        title: "DealAegis — Bóveda offline de auditoría M&A y contratos",
+        skip: "Ir al contenido principal",
+        navFeatures: "Funciones", navNew: "Novedades 2.0", navFaq: "Preguntas frecuentes", navPrivacy: "Privacidad", langLabel: "Idioma",
+        badge: "100 % Air-Gapped • Apple Silicon iPhone, iPad y Mac",
+        heroTitle: "Bóveda offline de auditoría M&A, Term Sheets y contratos",
+        heroLead: "Detecta cláusulas abusivas, cruza métricas del pitch deck con notas de estados financieros, compara cambios v1/v2 y protege tus operaciones en una bóveda AES-256 con Face ID — cero bytes a la nube.",
+        ctaStore: "Descargar en el App Store (iPhone, iPad y Mac)",
+        ctaPrivacy: "Leer política de privacidad cero nube",
+        featuresHeading: "Capacidades forenses principales",
+        f1Title: "Radar de riesgos con citas espaciales PDF",
+        f1Desc: "Cada hallazgo salta al recuadro exacto del PDF original (Anchor-ID) con contracláusulas defensivas listas para copiar.",
+        f2Title: "Cruce financiero y cascada de salida M&A",
+        f2Desc: "Expone contradicciones de ARR y margen bruto junto a un simulador interactivo de preferencias de liquidación.",
+        f3Title: "Comparador Redline v1/v2",
+        f3Desc: "Identifica topes de responsabilidad eliminados, renuncias unilaterales y cambios silenciosos de jurisdicción.",
+        f4Title: "Bóveda biométrica AES-256-GCM",
+        f4Desc: "Los casos privados se cifran localmente mediante Apple Keychain con protección de Face ID o Touch ID.",
+        v2Heading: "Novedades en DealAegis 2.0",
+        n1Title: "8 idiomas completos y PDFs A4 / US Letter",
+        n1Desc: "Ahora incluye español, francés y coreano (8 idiomas en total) con exportación automática de reportes PDF anotados en A4 o US Letter.",
+        n2Title: "Redactor reversible de PII y .vhpack v3.0",
+        n2Desc: "Oculta DNI, IBAN, SSN e identificadores globales automáticamente y sella paquetes de auditoría con verificación SHA-256.",
+        n3Title: "Puente LAN privado opcional VajraHowly Hub",
+        n3Desc: "Desactivado por defecto. Vincula opcionalmente tu propio Mac en red local (cero retención en RAM) con validación Anchor-ID antialucinaciones.",
+        faqHeading: "Preguntas frecuentes",
+        q1: "¿DealAegis realmente funciona en modo Avión?",
+        a1: "Sí. La lectura PDF, Vision OCR, auditoría de cláusulas, redline v1/v2, ocultación de PII y bóveda AES-256 corren 100 % en el dispositivo. Solo se usa internet para compras o restauraciones de StoreKit 2.",
+        q2: "¿Cómo se facturan y gestionan los planes Pro?",
+        a2: "DealAegis ofrece suscripciones opcionales Pro Mensual y Anual mediante Apple StoreKit 2. Los precios regionales en vivo se obtienen directamente del App Store dentro de la app. Cancela al menos 24 horas antes en los ajustes de tu Apple ID.",
+        q3: "¿Necesito VajraHowly Hub para usar DealAegis 2.0?",
+        a3: "No. DealAegis 2.0 funciona completamente independiente y sin conexión de fábrica. Vincular VajraHowly Hub por Wi-Fi local es 100 % opcional.",
+        supportHeading: "Soporte técnico y cumplimiento",
+        supportBody: "¿Necesitas ayuda con DealAegis (Bundle ID: com.vajrahowly.dealaegis), facturación StoreKit o validación air-gap? Escríbenos:",
+        supportEmailLabel: "Correo de soporte:",
+        footStore: "App Store", footPrivacy: "Política de privacidad", footEula: "Términos de uso (EULA estándar de Apple)", footSupport: "Soporte por correo",
+        disclaimer: "© 2026 VajraHowly • Bundle ID: com.vajrahowly.dealaegis • Software exclusivamente de apoyo a decisiones comerciales; no constituye asesoría legal, contable ni financiera formal."
+      }
+    };
+
+    const select = document.getElementById("lang-select");
+    function resolveInitialLang() {
+      const p = new URLSearchParams(window.location.search).get("lang");
+      if (p && COPY[p]) return p;
+      const nav = (navigator.language || "en").toLowerCase();
+      if (nav.startsWith("zh-tw") || nav.startsWith("zh-hk") || nav.startsWith("zh-hant")) return "zh-Hant";
+      if (nav.startsWith("zh")) return "zh-Hans";
+      if (nav.startsWith("ja")) return "ja";
+      if (nav.startsWith("ko")) return "ko";
+      if (nav.startsWith("de")) return "de";
+      if (nav.startsWith("fr")) return "fr";
+      if (nav.startsWith("es")) return "es";
+      return "en";
+    }
+    function applyLang(code) {
+      const dict = COPY[code] || COPY.en;
+      document.documentElement.lang = code;
+      document.title = dict.title;
+      select.value = code;
+      for (const el of document.querySelectorAll("[data-i18n]")) {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      }
+    }
+    select.addEventListener("change", (e) => {
+      const next = e.target.value;
+      applyLang(next);
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", next);
+      window.history.replaceState({}, "", url);
+    });
+    applyLang(resolveInitialLang());
+  </script>
 </body>
 </html>
